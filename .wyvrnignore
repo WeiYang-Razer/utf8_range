@@ -1,4 +1,5 @@
 build/
+wyvrn_internal/
 fuzz/
 utf8_corpus_dir/
 utf8_to_utf16/
