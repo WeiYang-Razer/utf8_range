@@ -1,0 +1,31 @@
+{
+  "name": "utf8_range",
+  "version": "1.0.0.0",
+  "schemaVersion": 2,
+  "description": "Fast UTF-8 validation and range checking (utf8_range + utf8_validity with Abseil)",
+  "kind": "StaticLib",
+
+  "compatibility": {
+    "compiler.cppstd": "lte",
+    "compiler.runtime": "exact"
+  },
+
+  "build": {
+    "system":    "cmake",
+    "generator": ["Ninja Multi-Config", "Visual Studio 17 2022"],
+    "configs":   ["Debug", "Release", "RelWithDebInfo", "MinSizeRel"],
+    "configure": [
+      "-Dutf8_range_ENABLE_TESTS=OFF",
+      "-Dutf8_range_ENABLE_INSTALL=ON",
+      "-DCMAKE_DEBUG_POSTFIX=d",
+      "-DCMAKE_RELWITHDEBINFO_POSTFIX=rd",
+      "-DCMAKE_MINSIZEREL_POSTFIX=ms"
+    ],
+    "buildArgs":  ["--parallel"],
+    "installDir": "install"
+  },
+
+  "dependencies": {
+    "absl": "^20260107.1.0.0"
+  }
+}
